@@ -62,15 +62,110 @@ where sal > (	select sal
                 where first_name in ('GOWTHAM'));
                 
 -- 8. LIST DEPARTMENT NAME HAVING ATLEAST 3 DATA ANALYST
-select dname 
+select dname
 from dept
 where deptno in (	select deptno
 					from emp
-					where count(*) in (	select count(*)
-										from emp
-										where job in ('data analyst') and 
-												count(*) > 3));
+					where job in ('Data Analyst')
+					group by deptno
+					having count(*) >= 3);
+                    
+-- 9. DISPLAY THE DNAME OF AN EMPLOYEES WHO HAS  NO REPORTING MANAGER.
+select dname
+from dept
+where deptno in (	select deptno
+					from emp
+					where mgr is null);
+                    
+-- 10. LIST ALL THE EMPLOYEES WHO ARE REPORTING TO LIKITHA MANAGER
+select *,mgr
+from emp
+where mgr in (	select empno
+				from emp
+				where first_name in ('Likitha'));
 
+-- 11. LIST EMPLOYEES FROM DATA ANALYTICS & PYTHON HAVING ATLEAST 2 REPORTING.
+select *
+from emp
+where deptno in (
+	select deptno
+	from dept
+	where dname in ('Data Analytics','Python')
+and empno in(
+	select mgr
+	from emp
+	where mgr is not null
+	group by mgr
+	having count(*) > 2
+));
 
+-- 12. DISPLAY THE DEPARTNAME OF THE EMPLOYEE WHOSE NAME DOES NOT STARTS WITH S AND SALARY BETWEEN 15000 TO 30000.
+select dname
+from dept
+where deptno in (
+select deptno
+from emp
+where first_name not like 'S%' 
+and sal between 15000 and 30000);
 
+-- 13. DISPLAY LOCATION OF EMPLOYEE WHOSE SALARY IS MINIMUM SALARY BUT SALARY IS GREATER THAN 20000
+select LOC
+from dept
+where deptno in (
+	select deptno
+	from emp
+	where sal in (
+		select min(sal)
+		from emp
+		where sal > 20000
+	)
+);
 
+-- 14. DISPLAY THE LOCATION OF AN EMPLOYEE IN JAVA DEPARTMENT.
+select LOC
+from dept
+where deptno in (
+	select deptno
+	from dept
+	where deptno in (
+		select deptno
+		from dept
+		where dname in ('java')
+	)
+);
+
+-- 15. DISPLAY THE DEPARTMENT'S LOCATION THAT IS HAVING GREATER THAN FOUR EMPLOYEES IN IT.
+select LOC
+from dept
+where deptno in (
+	select deptno
+	from emp
+	group by deptno 
+	having count(*) > 4
+);
+
+-- 16. WRITE A QUERY TO DISPLAY ALL THE EMPLOYEE WHOSE JOB NOT SAME AS SANKET AND SALARY IS GREATER THAN ULLAS.
+select *
+from emp
+where job not in (
+	select job 
+	from emp
+	where first_name in ('Sanket')
+) and
+sal > (
+	select sal
+	from emp
+	where first_name in ('Ullas')
+);
+
+-- 17. DISPLAY ALL THE EMPLOYEES WHO IS HAVING LOCATION IS SAME AS NAVEEN'S MANAGER
+select LOC
+from emp
+where deptno in (
+select deptno
+from emp
+where empno in (
+	select mgr
+	from emp
+	where first_name in ('Naveen')
+));
