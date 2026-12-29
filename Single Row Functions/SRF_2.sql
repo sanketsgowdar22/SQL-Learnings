@@ -7,9 +7,17 @@ select mod(10,2);
 select pow(2,3);
 
 -- Round Function
+select round(123456.1728,-1);
 
+select round(123456.1728,-2);
 
+select round(123456.1728,-4);
 
+select round(123456.1728,0);
+
+select round(123456.1728,1);
+
+-- Queries Related to Employee Table
 use batch10;
 
 -- WAQTD name & salary of an employee who are getting salary in the multiple of 5 & 7.

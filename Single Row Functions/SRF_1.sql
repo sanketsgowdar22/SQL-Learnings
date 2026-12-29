@@ -77,5 +77,33 @@ select lpad('5761',10,'*');
 -- Rpad Function
 select rpad('5761',10,'*');
 
+
+-- WAQTD replace ANA with XYZ in BANANA.
+select replace ('BANANA','ANA','XYZ');
+
+-- WAQTD replace AB with XY in ABABABAB.
+select replace('ABABABAB','AB','XY');
+
+-- WAQTD replace ABC with X in ABCABCABC.
+select replace('ABCABCABC','ABC','X');
+
+-- WAQTD replace ISS with XX in MISSISSIPPI.
+select replace('MISSISSIPPI','ISS','XX');
+
+-- WAQTD replace AA with X in AAAAABBBBB.
+select replace('AAAAABBBBB','AA','X');
+
+-- WAQTD replace BASE with SQL in DATABASE DATABASE.
+select replace('DATABASE DATABASE','BASE','SQL');
+
+-- WAQTD replace 12 with ABC in 123123123.
+select replace('123123123','12','ABC');
+
+-- WAQTD replace CO with COCO in COCONUT.
+select replace('COCONUT','CO','COCO');
+
+-- WAQTD remove DEF from ABCDEFABCDEF.
+select replace('ABCDEFABCDEF','DEF','');
+
 -- WAQTD replace GOOD with BEST in GOOD GOOD MORNING
 select replace('GOOD GOOD MORNING','GOOD','BEST');
