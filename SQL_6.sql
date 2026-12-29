@@ -56,3 +56,30 @@ VALUES
 (1021, 'Sindhu', 'KV', 22, 'Python Developer', 1017, 35000, NULL, '2026-04-17', 10),
 (1022, 'Naveen', 'Kumar A', 23, 'Java Developer', 1018, 36000, 2000, '2026-08-23', 20);
 
+select * from emp;
+
+INSERT INTO emp
+(empno, first_name, last_name, age, job, mgr, sal, comm, hiredate, deptno)
+VALUES
+(1023, 'Anitha', 'Rao', 24, 'Python Developer', 1025, 32000, 3000, '2021-02-10', 10),
+(1025, 'Suresh', 'Kumar', 35, 'Manager', NULL, 85000, 10000, '2019-05-15', 10),
+(1027, 'Meghana', 'Shetty', 26, 'Java Developer', 1025, 45000, NULL, '2022-07-20', 20),
+(1029, 'Karthik', 'Reddy', 29, 'Data Engineer', 1031, 65000, 5000, '2020-03-12', 30),
+(1031, 'Deepa', 'Patil', 34, 'Manager', NULL, 95000, 12000, '2018-06-25', 30),
+(1033, 'Naveen', 'Sharma', 23, 'Tester', 1025, 28000, 2000, '2023-08-14', 10),
+(1035, 'Pavithra', 'Rao', 27, 'Data Analyst', 1031, 38000, NULL, '2022-11-05', 40),
+(1037, 'Darshan', 'Kumar', 31, 'Java Developer', 1031, 52000, 4000, '2021-09-18', 20),
+(1039, 'Bhavana', 'Singh', 25, 'Python Developer', 1025, 35000, NULL, '2024-01-10', 10),
+(1041, 'Vikram', 'Das', 28, 'Data Analyst', 1031, 42000, 3000, '2023-04-22', 40),
+
+(1024, 'Sneha', 'Reddy', 26, 'Tester', 1025, 30000, NULL, '2022-02-15', 10),
+(1026, 'Rahul', 'Sharma', 30, 'Java Developer', 1031, 48000, 5000, '2021-06-12', 20),
+(1028, 'Divya', 'Kumar', 24, 'Python Developer', 1025, 33000, 2000, '2023-03-20', 10),
+(1030, 'Arjun', 'Patil', 32, 'Data Engineer', 1031, 70000, 8000, '2020-10-11', 30),
+(1032, 'Pooja', 'Rao', 27, 'Data Analyst', 1031, 39000, NULL, '2022-12-08', 40),
+(1034, 'Manoj', 'Shetty', 36, 'Manager', NULL, 90000, 10000, '2019-01-25', 20),
+(1036, 'Kavya', 'Sharma', 23, 'Tester', 1034, 27000, 1500, '2024-05-16', 20),
+(1038, 'Ajay', 'Reddy', 29, 'Python Developer', 1025, 41000, NULL, '2021-08-19', 10),
+(1040, 'Nithya', 'Kumar', 26, 'Java Developer', 1034, 46000, 3500, '2023-09-14', 20),
+(1042, 'Chethan', 'Rao', 33, 'Data Engineer', 1031, 68000, 6000, '2020-12-10', 30);
+
